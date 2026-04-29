@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weather App — Pasang Tamang</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="app" id="app">
+
+    <!-- Background blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <!-- Header -->
+    <header class="app-header">
+      <h1 class="app-title">☀️ Weather App</h1>
+      <a href="https://pasanghilp-art.github.io" class="back-link">← Portfolio</a>
+    </header>
+
+    <!-- Search -->
+    <div class="search-row">
+      <input
+        class="search-input"
+        id="searchInput"
+        type="text"
+        placeholder="Search any city... e.g. Kathmandu"
+        autocomplete="off"
+      />
+      <button class="search-btn" id="searchBtn">Search</button>
+    </div>
+
+    <!-- Error -->
+    <div class="error-msg" id="errorMsg">❌ City not found! Check spelling and try again.</div>
+
+    <!-- Loading -->
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <span>Fetching weather...</span>
+    </div>
+
+    <!-- Weather content -->
+    <div id="weatherContent" class="hidden">
+
+      <!-- Main card -->
+      <div class="weather-main" id="weatherMain">
+        <div class="city-row">
+          <div>
+            <div class="city-name" id="cityName">--</div>
+            <div class="city-date" id="cityDate">--</div>
+          </div>
+          <div class="weather-icon-big" id="mainIcon">🌡️</div>
+        </div>
+        <div class="temp-row">
+          <div class="temp-main" id="mainTemp">--</div>
+          <div class="temp-unit">°C</div>
+          <div class="feels-like" id="feelsLike"></div>
+        </div>
+        <div class="weather-desc" id="mainDesc">--</div>
+        <div class="weather-stats">
+          <div class="stat-item">
+            <span class="stat-icon">💧</span>
+            <span class="stat-val" id="humidity">--%</span>
+            <span class="stat-lbl">Humidity</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-icon">💨</span>
+            <span class="stat-val" id="wind">-- km/h</span>
+            <span class="stat-lbl">Wind</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-icon">🌡️</span>
+            <span class="stat-val" id="pressure">-- hPa</span>
+            <span class="stat-lbl">Pressure</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-icon">👁️</span>
+            <span class="stat-val" id="visibility">-- km</span>
+            <span class="stat-lbl">Visibility</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-icon">🌅</span>
+            <span class="stat-val" id="sunrise">--</span>
+            <span class="stat-lbl">Sunrise</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-icon">🌇</span>
+            <span class="stat-val" id="sunset">--</span>
+            <span class="stat-lbl">Sunset</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hourly forecast -->
+      <p class="section-title">Hourly forecast</p>
+      <div class="hourly-scroll" id="hourlyScroll"></div>
+
+      <!-- 5-day forecast -->
+      <p class="section-title">5-day forecast</p>
+      <div class="forecast-list" id="forecastList"></div>
+
+    </div>
+
+    <!-- Default state -->
+    <div class="default-state" id="defaultState">
+      <div class="default-icon">🌍</div>
+      <p class="default-text">Search any city to see the weather!</p>
+      <p class="default-sub">Try "Kathmandu", "London", or "Tokyo"</p>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
